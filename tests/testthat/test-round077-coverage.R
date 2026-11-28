@@ -54,7 +54,7 @@ test_that("the plan marks repository installation as pending and unverified", {
     source_root, "r077repository",
     imports = "r077_missing (>= 99.0.0)"
   )
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "r077repositoryverse", archive, dest_dir = destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()
@@ -104,7 +104,7 @@ test_that("plan and generated installation reject a regular-file library equally
   dir.create(destination)
   dir.create(source_root)
   archive <- .r077_make_archive(source_root, "r077library")
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "r077libraryverse", archive, dest_dir = destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()
@@ -152,7 +152,7 @@ test_that("an unwritable library ancestor is reported by a read-only plan", {
   dir.create(source_root)
   dir.create(destination)
   archive <- .r077_make_archive(source_root, "r077unwritable")
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "r077unwritableverse", archive, dest_dir = destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()
@@ -188,7 +188,7 @@ test_that("a creatable library does not warn during planning", {
   dir.create(source_root)
   dir.create(destination)
   archive <- .r077_make_archive(source_root, "r077creatable")
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "r077creatableverse", archive, dest_dir = destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()
@@ -230,7 +230,7 @@ test_that("library feasibility warnings match both installers", {
   dir.create(source_root)
   dir.create(destination)
   archive <- .r077_make_archive(source_root, "r080clibrary")
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "r080clibraryverse", archive, dest_dir = destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()
@@ -382,7 +382,7 @@ test_that("a non-creatable library is warned about even when all components skip
   archive <- .r077_make_archive(
     source_root, "r080dskip", imports = "r080d_missing (>= 99.0.0)"
   )
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "r080dskipverse", archive, dest_dir = destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()
@@ -629,7 +629,7 @@ test_that("corrupt gzip trailers have a private message and generated parity", {
     ))
   }
   generated$.meta_trf <- function(format, ...) sprintf(format, ...)
-  eval(parse(text = round075_archive_template()), generated)
+  eval(parse(text = .archive_reader_template()), generated)
   package_reader <- get(".archive_inspect", asNamespace("bigbang"))
   generated_reader <- get(".archive_inspect", generated)
 
@@ -660,7 +660,7 @@ test_that("only rejects empty, missing, and duplicate selections", {
   dir.create(library_dir)
   archive <- .r077_make_archive(source_root, "r077only")
   file.copy(archive, archives, overwrite = TRUE)
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "r077onlyverse", archive, dest_dir = destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()
@@ -707,7 +707,7 @@ test_that("omitted lib has plan, generated, and direct-install parity", {
     archive, lib = lib2, upgrade = "always", verbose = FALSE
   )
   expect_length(seeded$failed, 0L)
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "r077libraryparityverse", archive, dest_dir = destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()
@@ -764,7 +764,7 @@ test_that("generated installation attaches retained components from lib2", {
     source_root, "r077component", imports = "r077dependency"
   )
   file.copy(c(dependency, component), archives, overwrite = TRUE)
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "r077attachverse", c(dependency, component), dest_dir = destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()
@@ -813,7 +813,7 @@ test_that("a replaced archive is rejected by plan and generated installation", {
   }
   original <- .r077_make_archive(source_root, "r077identity")
   file.copy(original, archives, overwrite = TRUE)
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "r077identityverse", original, dest_dir = destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()
@@ -856,7 +856,7 @@ test_that("the plan deduplicates archive identity warnings", {
   archive <- .r077_make_archive(source_root, "r077warning")
   alias <- file.path(archives, "alias_9.9.tar.gz")
   file.copy(archive, alias)
-  captured <- capture_warnings(round075_create_metapackage(
+  captured <- capture_warnings(create_metapackage(
     "r077warningverse", alias, dest_dir = destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()

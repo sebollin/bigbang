@@ -71,7 +71,7 @@ test_that("the recipient plan is read-only and agrees with installation", {
     "planpkg", "1.0.0", file.path(archives, "planpkg_1.0.0.tar.gz"),
     source_root, imports = "r076_missing (>= 99.0.0)"
   )
-  result <- round075_create_metapackage(
+  result <- create_metapackage(
     "planverse", archive, dest_dir = destination, document = FALSE,
     verbose = FALSE, import_deps = character(), force_deps = character()
   )
@@ -122,7 +122,7 @@ test_that("plan and installer defaults follow the generated upgrade policy", {
   )
   for (policy in c("always", "never")) {
     name <- paste0("upgrade", policy, "verse")
-    generated <- round075_create_metapackage(
+    generated <- create_metapackage(
       name, archive_new, dest_dir = destination, document = FALSE,
       verbose = FALSE, import_deps = character(), force_deps = character(),
       install_upgrade = policy
@@ -180,7 +180,7 @@ test_that("matching archive identity is silent in both installers", {
   expect_no_warning(install_local_pkg(
     archive, lib = direct_lib, upgrade = "always", verbose = FALSE
   ))
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "identityverse", archive, dest_dir = destination, document = FALSE,
     verbose = FALSE, import_deps = character(), force_deps = character()
   )
@@ -217,7 +217,7 @@ test_that("the plan reports repository availability like its external action", {
     file.path(archives, "repositorypkg_1.0.0.tar.gz"), source_root,
     imports = "r076_missing (>= 99.0.0)"
   )
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "repositoryverse", archive, dest_dir = destination, document = FALSE,
     verbose = FALSE, import_deps = character(), force_deps = character()
   )
@@ -258,7 +258,7 @@ test_that("generated installation sees a component in a secondary library", {
                               verbose = FALSE)
   expect_length(direct$failed, 0L)
   withr::local_libpaths(c(secondary, .libPaths()))
-  result <- round075_create_metapackage(
+  result <- create_metapackage(
     "secondaryverse", archive, dest_dir = destination, document = FALSE,
     verbose = FALSE, import_deps = character(), force_deps = character()
   )
@@ -280,7 +280,7 @@ test_that("governance is opt-in and update tracks its files", {
   dir.create(archives, recursive = TRUE)
   dir.create(destination)
   archive <- file.copy(.r076_toy_archive(), archives)
-  plain <- round075_create_metapackage(
+  plain <- create_metapackage(
     "plainverse", "toycomponent_0.1.0", pkg_dir = archives,
     dest_dir = destination, document = FALSE, verbose = FALSE,
     import_deps = character(), force_deps = character(), governance = FALSE
@@ -289,7 +289,7 @@ test_that("governance is opt-in and update tracks its files", {
                                  include.dirs = FALSE))
   expect_false(any(grepl("CONTRIBUTING|CODE_OF_CONDUCT|package-inclusion", plain_files)))
 
-  governed <- round075_create_metapackage(
+  governed <- create_metapackage(
     "governedverse", "toycomponent_0.1.0", pkg_dir = archives,
     dest_dir = destination, document = FALSE, verbose = FALSE,
     import_deps = character(), force_deps = character(), governance = TRUE
@@ -305,7 +305,7 @@ test_that("governance is opt-in and update tracks its files", {
   expect_true(any(grepl("Contributor Covenant", readLines(
     file.path(governed$path, "CODE_OF_CONDUCT.md")
   ), fixed = TRUE)))
-  update <- round075_create_metapackage(
+  update <- create_metapackage(
     "governedverse", "toycomponent_0.1.0", pkg_dir = archives,
     dest_dir = destination, document = FALSE, verbose = FALSE,
     import_deps = character(), force_deps = character(), governance = TRUE,
@@ -315,12 +315,12 @@ test_that("governance is opt-in and update tracks its files", {
   expect_true("CONTRIBUTING.md" %in% manifest$files)
   expect_true(file.exists(file.path(governed$path, "CONTRIBUTING.md")))
 
-  toggled <- round075_create_metapackage(
+  toggled <- create_metapackage(
     "toggledverse", "toycomponent_0.1.0", pkg_dir = archives,
     dest_dir = destination, document = FALSE, verbose = FALSE,
     import_deps = character(), force_deps = character(), governance = TRUE
   )
-  round075_create_metapackage(
+  create_metapackage(
     "toggledverse", "toycomponent_0.1.0", pkg_dir = archives,
     dest_dir = destination, document = FALSE, verbose = FALSE,
     import_deps = character(), force_deps = character(), governance = FALSE,
@@ -329,19 +329,19 @@ test_that("governance is opt-in and update tracks its files", {
   expect_false(dir.exists(file.path(toggled$path, ".github", "ISSUE_TEMPLATE")))
   expect_false(dir.exists(file.path(toggled$path, ".github")))
 
-  user_dirs <- round075_create_metapackage(
+  user_dirs <- create_metapackage(
     "userdirsverse", "toycomponent_0.1.0", pkg_dir = archives,
     dest_dir = destination, document = FALSE, verbose = FALSE,
     import_deps = character(), force_deps = character(), governance = FALSE
   )
   dir.create(file.path(user_dirs$path, ".github", "ISSUE_TEMPLATE"), recursive = TRUE)
-  round075_create_metapackage(
+  create_metapackage(
     "userdirsverse", "toycomponent_0.1.0", pkg_dir = archives,
     dest_dir = destination, document = FALSE, verbose = FALSE,
     import_deps = character(), force_deps = character(), governance = TRUE,
     update = TRUE
   )
-  round075_create_metapackage(
+  create_metapackage(
     "userdirsverse", "toycomponent_0.1.0", pkg_dir = archives,
     dest_dir = destination, document = FALSE, verbose = FALSE,
     import_deps = character(), force_deps = character(), governance = FALSE,
@@ -385,7 +385,7 @@ test_that("governance is opt-in and update tracks its files", {
     }
   }
   expect_error(
-    round075_create_metapackage(
+    create_metapackage(
       "invalidgovernanceverse", "toycomponent_0.1.0", pkg_dir = archives,
       dest_dir = destination, document = FALSE, verbose = FALSE,
       import_deps = character(), force_deps = character(), governance = "yes"

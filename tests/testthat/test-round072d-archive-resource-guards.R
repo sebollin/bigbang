@@ -150,7 +150,7 @@ t072d_generated <- function() {
     ))
   }
   generated$.meta_trf <- function(format, ...) sprintf(format, ...)
-  eval(parse(text = round075_archive_template()), generated)
+  eval(parse(text = .archive_reader_template()), generated)
   generated
 }
 

@@ -223,7 +223,7 @@ test_that("local installer policy and diagnostics cover their defensive branches
   dir.create(generated_destination)
   withr::defer(unlink(generated_destination, recursive = TRUE, force = TRUE))
   toy <- system.file("extdata", "toycomponent_0.1.0.tar.gz", package = "bigbang")
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "round080flogverse", toy, dest_dir = generated_destination,
     document = FALSE, verbose = FALSE, import_deps = character(),
     force_deps = character()
@@ -341,7 +341,7 @@ test_that("metapackage names compare with archive case folding and visible local
   withr::defer(unlink(root, recursive = TRUE, force = TRUE))
   component <- r32_archive(root, "component074", package = "component074")
   expect_error(
-    round075_create_metapackage(
+    create_metapackage(
       "Component074", component, dest_dir = root,
       document = FALSE, verbose = FALSE, force_deps = character()
     ),
@@ -350,7 +350,7 @@ test_that("metapackage names compare with archive case folding and visible local
 
   local_dep <- r32_archive(root, "localdep074", package = "localdep074")
   expect_error(
-    round075_create_metapackage(
+    create_metapackage(
       "localdep074", component, pkg_dir = root, dest_dir = file.path(root, "dep-meta"),
       document = FALSE, verbose = FALSE, force_deps = character(),
       tolerate = "unincluded_local_dep"
@@ -360,7 +360,7 @@ test_that("metapackage names compare with archive case folding and visible local
 
   renamed <- r32_archive(root, "metaname074", package = "embedded074")
   expect_error(
-    round075_create_metapackage(
+    create_metapackage(
       "metaname074", renamed, dest_dir = file.path(root, "file-meta"),
       document = FALSE, verbose = FALSE, force_deps = character()
     ),
@@ -401,7 +401,7 @@ test_that("failed and skipped diamonds classify every reachable node in both ins
   expect_length(categories(direct), 4L)
   expect_length(unique(categories(direct)), 4L)
 
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "r32meta074", unname(archives), dest_dir = file.path(root, "generated"),
     document = FALSE, verbose = FALSE, force_deps = character()
   )
