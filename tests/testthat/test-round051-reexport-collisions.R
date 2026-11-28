@@ -1289,7 +1289,7 @@ test_that("round 053 poison component cannot mask generated runtime calls", {
   expect_true(length(check_status) == 1L,
               info = paste(check_output, collapse = "\n"))
   expect_false(
-    round075_check_status(check_status, check_output),
+    grepl("ERROR|WARNING", check_status),
     info = paste(check_output, collapse = "\n")
   )
   round051_install(tarball, meta_library)

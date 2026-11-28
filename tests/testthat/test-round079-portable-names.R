@@ -229,7 +229,7 @@ test_that("portable-name warnings summarize entries beyond the first three", {
   generated <- new.env(parent = baseenv())
   generated$.meta_tr <- identity
   generated$.meta_trf <- function(format, ...) sprintf(format, ...)
-  eval(parse(text = round075_archive_template()), generated)
+  eval(parse(text = .archive_reader_template()), generated)
   expect_identical(
     generated$.archive_warning_entries(c("a", "b", "c", "d", "e")),
     bigbang:::.archive_warning_entries(c("a", "b", "c", "d", "e"))
@@ -413,7 +413,7 @@ test_that("the generated runtime copies the same name policy", {
   generated$.archive_warning_state <- new.env(parent = emptyenv())
   generated$.archive_warning_state$active <- FALSE
   generated$.archive_warning_state$seen <- character()
-  eval(parse(text = round075_archive_template()), generated)
+  eval(parse(text = .archive_reader_template()), generated)
   root <- tempfile("round079-runtime-")
   dir.create(root)
   withr::defer(unlink(root, recursive = TRUE, force = TRUE))

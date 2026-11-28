@@ -133,7 +133,7 @@ test_that("partial plans and installs agree on component external constraints", 
   expect_length(expect_no_warning(bigbang::install_local_pkg(
     ext, lib = lib, upgrade = "always", verbose = FALSE
   ))$failed, 0L)
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "diamondverse", c(a, b, c), dest_dir = destination, document = FALSE,
     verbose = FALSE, import_deps = character(), force_deps = character()
   )

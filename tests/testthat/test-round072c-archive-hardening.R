@@ -261,7 +261,7 @@ test_that("archive cleanup and destination checks recognize simulated reparse po
                    class = c(class, "bigbang_error", "error", "condition")))
   }
   generated$.meta_trf <- function(format, ...) sprintf(format, ...)
-  eval(parse(text = round075_archive_template()), generated)
+  eval(parse(text = .archive_reader_template()), generated)
 
   readers <- list(
     package = list(
@@ -458,7 +458,7 @@ test_that("the generated installer reader has the same verdict and tree", {
     ))
   }
   generated$.meta_trf <- function(format, ...) sprintf(format, ...)
-  eval(parse(text = round075_archive_template()), generated)
+  eval(parse(text = .archive_reader_template()), generated)
   package_reader <- get(".archive_inspect", asNamespace("bigbang"))
   generated_reader <- get(".archive_inspect", generated)
   expect_identical(
@@ -493,7 +493,7 @@ test_that("generated installer parity covers the complete hardening corpus", {
     ))
   }
   generated$.meta_trf <- function(format, ...) sprintf(format, ...)
-  eval(parse(text = round075_archive_template()), generated)
+  eval(parse(text = .archive_reader_template()), generated)
   package_reader <- get(".archive_inspect", asNamespace("bigbang"))
   package_extract <- get(".archive_extract", asNamespace("bigbang"))
   generated_reader <- get(".archive_inspect", generated)

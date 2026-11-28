@@ -211,7 +211,7 @@ test_that("the package and generated archive readers agree without extraction", 
                    class = c(class, "bigbang_error", "error", "condition")))
   }
   generated$.meta_trf <- function(format, ...) sprintf(format, ...)
-  eval(parse(text = round075_archive_template()), envir = generated)
+  eval(parse(text = .archive_reader_template()), envir = generated)
   package_reader <- get(".archive_inspect", asNamespace("bigbang"))
   generated_reader <- get(".archive_inspect", generated)
   for (fixture in list(list(tar_path, ".tar"), list(zip_path, ".zip"))) {
@@ -294,7 +294,7 @@ test_that("ZIP links, ZIP64, encryption, truncation, and a healthy control agree
                    class = c(class, "bigbang_error", "error", "condition")))
   }
   generated$.meta_trf <- function(format, ...) sprintf(format, ...)
-  eval(parse(text = round075_archive_template()), envir = generated)
+  eval(parse(text = .archive_reader_template()), envir = generated)
   package_reader <- get(".archive_inspect", asNamespace("bigbang"))
   generated_reader <- get(".archive_inspect", generated)
   cases <- list(
@@ -390,7 +390,7 @@ test_that("tar geometry traps are rejected before any path can escape", {
                    class = c(class, "bigbang_error", "error", "condition")))
   }
   generated$.meta_trf <- function(format, ...) sprintf(format, ...)
-  eval(parse(text = round075_archive_template()), envir = generated)
+  eval(parse(text = .archive_reader_template()), envir = generated)
   package_reader <- get(".archive_inspect", asNamespace("bigbang"))
   generated_reader <- get(".archive_inspect", generated)
 
@@ -430,7 +430,7 @@ test_that("the generated reader has no unqualified non-base dependency and reads
                    class = c(class, "bigbang_error", "error", "condition")))
   }
   generated$.meta_trf <- function(format, ...) sprintf(format, ...)
-  eval(parse(text = round075_archive_template()), envir = generated)
+  eval(parse(text = .archive_reader_template()), envir = generated)
   functions <- ls(generated, all.names = TRUE)
   functions <- functions[startsWith(functions, ".archive_")]
   functions <- functions[vapply(functions, function(name) {
@@ -506,7 +506,7 @@ test_that("healthy R CMD build archives match untar in every compression", {
                    class = c(class, "bigbang_error", "error", "condition")))
   }
   generated$.meta_trf <- function(format, ...) sprintf(format, ...)
-  eval(parse(text = round075_archive_template()), envir = generated)
+  eval(parse(text = .archive_reader_template()), envir = generated)
   generated_extract <- get(".archive_extract", generated)
   for (compression in names(compression_paths)) {
     archive <- compression_paths[[compression]]
@@ -577,7 +577,7 @@ test_that("all archive entry points reject before untar or unzip", {
   safe <- system.file("extdata", "toycomponent_0.1.0.tar.gz", package = "bigbang")
   generated_root <- tempfile("round072-generated-")
   dir.create(generated_root)
-  generated <- round075_create_metapackage(
+  generated <- create_metapackage(
     "round072verse", "toycomponent_0.1.0", pkg_dir = dirname(safe),
     dest_dir = generated_root, document = FALSE, verbose = FALSE,
     import_deps = character(),
@@ -602,7 +602,7 @@ test_that("all archive entry points reject before untar or unzip", {
   on.exit(untrace("unzip", where = asNamespace("utils")), add = TRUE)
 
   expect_error(
-    round075_create_metapackage(
+    create_metapackage(
       "round072unsafe", archive, dest_dir = tempfile(), document = FALSE,
       verbose = FALSE, import_deps = character(), force_deps = character(),
       dry_run = TRUE
