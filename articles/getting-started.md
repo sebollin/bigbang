@@ -66,7 +66,7 @@ result <- create_metapackage(
 result
 #> <bigbang metapackage>
 #>   Package: toyverse
-#>   Path: /tmp/RtmprhVTPA/bigbang-vignette-1cb04cd1bbf5/generated/toyverse
+#>   Path: /tmp/RtmpQO9AUZ/bigbang-vignette-1b7941593908/generated/toyverse
 #>   Components: toycomponent
 list.files(result$path)
 #>  [1] "DESCRIPTION"    "inst"           "LICENSE"        "man"           
@@ -81,7 +81,7 @@ The generated tree can be scanned without loading it:
 scan <- scan_bigbang_artifact(result$path)
 scan
 #> <bigbang artifact scan>
-#>   Path: /tmp/RtmprhVTPA/bigbang-vignette-1cb04cd1bbf5/generated/toyverse
+#>   Path: /tmp/RtmpQO9AUZ/bigbang-vignette-1b7941593908/generated/toyverse
 #>   Type: source
 #>   Result: no deletion signatures found
 stopifnot(!scan$vulnerable)

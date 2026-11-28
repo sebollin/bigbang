@@ -35,6 +35,10 @@
   (r-lib/covr#776). bigbang now removes coverage counters before it
   embeds the reader, and checks that the embedded code parses back to
   the same functions.
+- The tests no longer need a helper that restored the uninstrumented
+  functions while generating under covr 3.x, and the `R CMD check` runs
+  of generated meta-packages in the tests no longer tolerate warnings
+  caused by coverage counters.
 
 ## bigbang 0.6.1
 
