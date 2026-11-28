@@ -1,8 +1,9 @@
 ## Update
 
-This is a patch update from 0.6.1, published on 2026-11-17. It comes about a
-month later because the package's title and description misstated its
-purpose, and part of its help described behavior the code does not have.
+This is a patch update from 0.6.1, published on 2026-11-17. It comes less
+than two weeks later because the package's title and description misstated
+its purpose, and part of its help described behavior the code does not have.
+We would rather not leave that on CRAN for another month.
 
 - **Title and description.** They presented working without a network as the
   purpose of the package. They now say what it is for: distributing a set of
@@ -35,8 +36,8 @@ Every result below refers to the source of this submission.
   gets because it is not on CRAN.
 - GitHub Actions (Ubuntu release, devel, oldrel-1 and R 4.1; Windows release;
   macOS release): all six passed (run 46158047664, commit 498de2d).
-- win-builder: R-devel (2026-11-17 r90926 ucrt), with a check time of 143
-  seconds: Status: OK.
+- win-builder: R-devel (2026-11-17 r90926 ucrt) and R 4.6.2, with check
+  times of 143 and 139 seconds. Both report Status: OK.
 - R-hub v2 (Linux, Windows and macOS, R-devel): all three passed with
   Status: OK (GitHub Actions run 46158049930). The tests took 25, 66 and 78
   seconds.
