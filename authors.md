@@ -15,13 +15,13 @@ Source:
 [`DESCRIPTION`](https://github.com/sebollin/bigbang/blob/main/DESCRIPTION)
 
 Lucas S (2026). *bigbang: Distribute Packages as Meta-Packages with
-Dependency Ordering*. R package version 0.6.1.9000,
+Dependency Ordering*. R package version 0.6.2,
 <https://sebollin.github.io/bigbang/>.
 
     @Manual{,
       title = {bigbang: Distribute Packages as Meta-Packages with Dependency Ordering},
       author = {Sebastián Lucas},
       year = {2026},
-      note = {R package version 0.6.1.9000},
+      note = {R package version 0.6.2},
       url = {https://sebollin.github.io/bigbang/},
     }
