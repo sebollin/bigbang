@@ -88,7 +88,7 @@ result <- create_metapackage(
 )
 scan_bigbang_artifact(result$path)
 #> <bigbang artifact scan>
-#>   Path: /tmp/RtmplDRUNz/bigbang-scan-example-18d14e982e3f/toyverse
+#>   Path: /tmp/RtmpIXsBOD/bigbang-scan-example-18df58fc4d85/toyverse
 #>   Type: source
 #>   Result: no deletion signatures found
 

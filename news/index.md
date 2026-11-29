@@ -2,6 +2,8 @@
 
 ## bigbang 0.6.2
 
+CRAN release: 2026-11-28
+
 ### Documentation
 
 - The title, the description and the opening of the README now say what
