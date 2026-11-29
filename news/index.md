@@ -1,5 +1,7 @@
 # Changelog
 
+## bigbang (development version)
+
 ## bigbang 0.6.2
 
 CRAN release: 2026-11-28
